@@ -4,8 +4,8 @@ package main;
 
 public class Varazslo {
 
-    private final int ero;
-    private final int mana;
+    private int ero;
+    private int mana;
     private boolean jo;
     
     public Varazslo(int ero, int mana){
@@ -14,8 +14,14 @@ public class Varazslo {
         setJo(jo);
     }
     
+    public String allapot(){
+        String allapot = "Varázsló (erõ: "+ero+", mana: "+mana+", jó: "+jo+")";
+        return allapot;
+    }
+    
     public int varazsol(){
-        return mana*(ero*2);
+        mana--;
+        return mana;
     }
     
     public String cselekszik(){
@@ -42,5 +48,17 @@ public class Varazslo {
     
     public void setJo(boolean jo){
         this.jo = jo;
+    }
+    
+    public boolean egyformaEro(Varazslo masik){
+        return this.ero == masik.ero;
+    }
+    
+    public boolean egyformaMana(Varazslo masik){
+        return this.mana == masik.mana;
+    }
+    
+    public boolean egyformaJo(Varazslo masik){
+        return this.jo == masik.jo;
     }
 }
